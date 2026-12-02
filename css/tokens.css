@@ -4,20 +4,20 @@
    the tablet override block maps to the Figma 834 frame.
    ============================================================ */
 :root {
-  /* Color — Figma variables, verbatim */
-  --bg-primary: #0D0D0D;
-  --bg-secondary: #161616;
-  --bg-card: #1C1C1C;
-  --bg-elevated: #232323;
-  --text-primary: #FFFFFF;
-  --text-secondary: #A8A8A8;
-  --text-tertiary: #6E6E6E;
-  --accent: #6AA5FF;
-  --accent-deep: #3D7BFF;
-  --accent-glow: rgba(106, 165, 255, 0.35);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --overlay-glass: rgba(255, 255, 255, 0.04);
+  /* Color — Warm Editorial Gallery Paper, Obsidian Ink & Swiss Vermilion */
+  --bg-primary: #F5F0E8;
+  --bg-secondary: #ECE5D9;
+  --bg-card: #FAF7F2;
+  --bg-elevated: #FFFFFF;
+  --text-primary: #141310;
+  --text-secondary: #4D4941;
+  --text-tertiary: #635D54;
+  --accent: #FF4D1C;
+  --accent-deep: #D9380D;
+  --accent-glow: rgba(255, 77, 28, 0.22);
+  --border-subtle: rgba(20, 19, 16, 0.10);
+  --border-strong: rgba(20, 19, 16, 0.22);
+  --overlay-glass: rgba(245, 240, 232, 0.78);
 
   /* Space — 8pt system (space/1 … space/20) */
   --s-1: 8px;  --s-2: 16px; --s-3: 24px; --s-4: 32px;
@@ -27,8 +27,10 @@
   /* Radius (radius/sm … radius/pill) */
   --r-sm: 12px; --r-md: 20px; --r-lg: 24px; --r-xl: 28px; --r-pill: 999px;
 
-  /* Type — Figma text styles, exact */
-  --font: 'Inter', 'Inter var', system-ui, -apple-system, sans-serif;
+  /* Type — DM Sans + Bricolage Grotesque + IBM Plex Mono */
+  --font: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
   --fs-display-xl: 88px;  --lh-display-xl: 96px;   /* Display/XL  −3%  */
   --fs-display-l: 64px;   --lh-display-l: 72px;    /* Display/L   −2.5% */
   --fs-h1: 48px;          --lh-h1: 56px;           /* Heading/H1  −2%  */
@@ -56,10 +58,10 @@
   --page-max: 1312px;
   --page-pad: 64px;
 
-  /* Elevation — Figma effect styles */
-  --shadow-card: 0 12px 40px -8px rgba(0, 0, 0, 0.45);       /* Elevation/Card  */
-  --shadow-hover: 0 24px 64px -12px rgba(0, 0, 0, 0.55);     /* Elevation/Hover */
-  --glow-accent: 0 0 80px var(--accent-glow);                /* Glow/Accent     */
+  /* Elevation — soft architectural gallery shadows */
+  --shadow-card: 0 12px 36px -12px rgba(20, 19, 16, 0.10);
+  --shadow-hover: 0 24px 60px -16px rgba(20, 19, 16, 0.16);
+  --glow-accent: 0 0 64px var(--accent-glow);
 
   /* Glass — nav recipe: overlay-glass fill + 24px background blur */
   --glass-bg: var(--overlay-glass);

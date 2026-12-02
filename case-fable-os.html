@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fable OS: A personal AI operating system concept unifying prompt workflows, tool orchestration, and modular UI into one intelligent workspace.">
+  <meta name="author" content="Animesh Sahoo">
+  <meta name="theme-color" content="#F5F0E8">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fable OS - Animesh Sahoo">
+  <meta property="og:description" content="Personal Concept · Design × AI: orchestrating creative workflows in a unified workspace.">
+
+  <title>Fable OS - Animesh Sahoo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/atmosphere.css">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <link rel="modulepreload" href="js/main.js">
+  <link rel="modulepreload" href="js/motion.js">
+  <link rel="modulepreload" href="js/cursor.js">
+  <link rel="modulepreload" href="js/nav.js">
+  <link rel="modulepreload" href="js/hero.js">
+  <link rel="modulepreload" href="js/projects.js">
+  <link rel="modulepreload" href="js/atmosphere.js">
+  <link rel="modulepreload" href="js/sound.js">
+
+  <script>if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('has-cursor');</script>
+  <noscript><style>
+    .preloader { display: none; }
+    .reveal, [data-split] .split-line > span { opacity: 1 !important; transform: none !important; filter: none !important; }
+    .cursor { display: none; }
+    html, html * { cursor: auto !important; }
+  </style></noscript>
+
+  <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+</head>
+<body data-loading>
+
+<a class="skip-link" href="#top">Skip to content</a>
+
+  <div class="atmos" aria-hidden="true">
+    <div class="atmos__ambient"></div>
+    <div class="atmos__travel" id="travelLight"></div>
+  </div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__mark">animesh<span class="dot">•</span></div>
+    <div class="preloader__bar"><span id="preloaderBar"></span></div>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+    <div class="cursor__label" id="cursorLabel"></div>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="index.html" data-magnetic>animesh<span class="dot">•</span></a>
+    <div class="nav__right">
+      <nav class="nav__links" aria-label="Primary">
+        <a href="index.html#projects" class="is-active">Work</a>
+        <a href="creative-lab.html">Lab</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <a class="nav__cta" href="contact.html" data-magnetic>Let’s talk</a>
+    </div>
+    <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="nav-drawer" id="navDrawer" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <a href="index.html#projects">Work</a>
+      <a href="creative-lab.html">Lab</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+
+  <main id="top">
+
+    <section class="page-hero">
+      <a class="case-back reveal" data-reveal href="index.html#projects">← Back to Work</a>
+      <p class="overline reveal" data-reveal>01 · Personal Concept · Design × AI</p>
+      <h1 class="page-hero__title" data-split>Fable OS · Creative AI Operating System</h1>
+      <p class="page-hero__desc reveal" data-reveal>A personal AI operating system concept designed to orchestrate multi-model creative workflows, automate repetitive production steps, and unify fragmented tools into one calm workspace.</p>
+      <dl class="proj__meta reveal" data-reveal>
+        <div><dt>ROLE</dt><dd>Creative Engineer · UI Designer</dd></div>
+        <div><dt>SCOPE</dt><dd>Personal Concept · Web OS</dd></div>
+        <div><dt>FOCUS</dt><dd>AI Workflows · Interface Architecture</dd></div>
+        <div><dt>DELIVERABLES</dt><dd>UI System · Concept Screens · Responsive Views</dd></div>
+      </dl>
+    </section>
+
+    <section class="proj">
+      <div class="proj__visual reveal" data-reveal>
+        <div class="proj__shot proj__shot--mockup">
+          <img src="assets/projects/creative-lab/cl-fable-browser.webp" srcset="assets/projects/creative-lab/cl-fable-browser-1280w.webp 1280w, assets/projects/creative-lab/cl-fable-browser-1920w.webp 1920w, assets/projects/creative-lab/cl-fable-browser.webp 2624w" sizes="(max-width: 480px) calc(100vw - 40px), (max-width: 880px) calc(100vw - 80px), (max-width: 1440px) calc(100vw - 128px), 1312px" alt="Fable OS workspace interface concept in a browser mockup" width="2624" height="1392" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+
+      <dl class="cso">
+        <div>
+          <dt>01 · PROBLEM &amp; CONTEXT</dt>
+          <dd>Creative workflows span LLM chats, image generators, asset folders, and layout tools, forcing constant copy-pasting and losing prompt lineage between ideation and final delivery.</dd>
+        </div>
+        <div>
+          <dt>02 · SYSTEM ARCHITECTURE</dt>
+          <dd>Designed a canvas-and-rail OS shell where prompt recipes, model runs, and visual outputs stay linked in persistent project spaces rather than disposable chat threads.</dd>
+        </div>
+        <div>
+          <dt>03 · OUTCOME &amp; VALUE</dt>
+          <dd>Demonstrated a scalable product blueprint for human-in-the-loop creative automation, balancing rapid AI exploration with deterministic design review.</dd>
+        </div>
+      </dl>
+
+      <div class="monograph">
+        <div class="monograph__rail reveal" data-reveal>
+          <p class="overline">Design Decisions</p>
+          <h2>How the workspace balances speed with judgment</h2>
+        </div>
+        <div class="monograph__body">
+          <div class="decision-list">
+            <article class="decision-row reveal" data-reveal>
+              <span class="decision-row__num">01</span>
+              <div class="decision-row__content">
+                <h3>Persistent Context Over Ephemeral Chat</h3>
+                <p>Separated brief parameters, brand constraints, and prompt versions into pinned workspace state so iterations remain reproducible across models.</p>
+              </div>
+            </article>
+            <article class="decision-row reveal" data-reveal>
+              <span class="decision-row__num">02</span>
+              <div class="decision-row__content">
+                <h3>Side-by-Side Visual Critique</h3>
+                <p>Structured output grids around rapid A/B comparison rather than vertical scrolling, helping designers evaluate typography, lighting, and framing faster.</p>
+              </div>
+            </article>
+            <article class="decision-row reveal" data-reveal>
+              <span class="decision-row__num">03</span>
+              <div class="decision-row__content">
+                <h3>Neutral Dark Surface Tokens</h3>
+                <p>Used restrained #0D0D0D–#1C1C1C surfaces with crisp hairline borders so generated media carries all visual chroma without UI distraction.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="proj__visual reveal" data-reveal>
+        <div class="proj__shot proj__shot--mockup">
+          <img src="assets/projects/creative-lab/cl-fable-uigrid.webp" srcset="assets/projects/creative-lab/cl-fable-uigrid-1280w.webp 1280w, assets/projects/creative-lab/cl-fable-uigrid-1920w.webp 1920w, assets/projects/creative-lab/cl-fable-uigrid.webp 2624w" sizes="(max-width: 480px) calc(100vw - 40px), (max-width: 880px) calc(100vw - 80px), (max-width: 1440px) calc(100vw - 128px), 1312px" alt="Fable OS modular UI grid explorations" width="2624" height="1284" loading="lazy" decoding="async">
+        </div>
+        <div class="proj__shot proj__shot--mockup">
+          <img src="assets/projects/creative-lab/cl-fable-responsive.webp" srcset="assets/projects/creative-lab/cl-fable-responsive-1280w.webp 1280w, assets/projects/creative-lab/cl-fable-responsive-1920w.webp 1920w, assets/projects/creative-lab/cl-fable-responsive.webp 2624w" sizes="(max-width: 480px) calc(100vw - 40px), (max-width: 880px) calc(100vw - 80px), (max-width: 1440px) calc(100vw - 128px), 1312px" alt="Fable OS interface detail, full width" width="2624" height="1312" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <section class="case-next" aria-label="Next case study">
+      <a class="case-next__card reveal" data-reveal href="case-redash.html">
+        <div class="case-next__meta">
+          <p class="overline">Next Case Study · 02</p>
+          <h2 class="case-next__title">REDash · Real Estate Intelligence Dashboard</h2>
+        </div>
+        <span class="case-next__arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__cta">
+      <div class="site-footer__cta-text">
+        <p class="overline">Contact</p>
+        <h2 class="site-footer__cta-title" data-split>Let’s work together.</h2>
+        <p class="site-footer__cta-sub">Currently open to Visual, UI &amp; Creative Engineering roles.</p>
+      </div>
+      <div class="site-footer__actions">
+        <a class="btn btn--primary" href="mailto:animeshsahood6@gmail.com?subject=Let%27s%20Connect" data-magnetic>Email <span class="btn__arrow">→</span></a>
+        <a class="btn btn--secondary" href="https://www.linkedin.com/in/animeshsahoo/" target="_blank" rel="noopener noreferrer" data-magnetic>LinkedIn <span class="btn__arrow">↗</span></a>
+        <a class="btn btn--ghost" href="assets/resume/AnimeshSahoo_Resume_2026.pdf" target="_blank" rel="noopener noreferrer" data-magnetic>View Résumé <span class="btn__arrow">→</span></a>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <p>© 2026 Animesh Sahoo - Designed with curiosity. Crafted with AI. Refined by human judgment.</p>
+      <nav class="site-footer__links" aria-label="Footer">
+        <a href="index.html#projects">Work</a>
+        <a href="creative-lab.html">Lab</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+  <script>
+    setTimeout(function () {
+      var b = document.body;
+      if (b.hasAttribute('data-loading')) {
+        b.classList.add('is-loaded', 'js-fallback');
+        b.removeAttribute('data-loading');
+        document.documentElement.classList.remove('has-cursor');
+      }
+    }, 5000);
+  </script>
+</body>
+</html>

@@ -177,28 +177,40 @@ export function initCardHover() {
 }
 
 /* ============================================================
-   MARQUEE — duplicate each track so the scroll loops seamlessly.
+   MARQUEE — pack a single continuous rail of two identical groups
+   inside .marquee__reel so translateX(-50%) loops with zero seam.
    ============================================================ */
 export function initMarquee() {
   document.querySelectorAll('.marquee').forEach((m) => {
-    const track = m.querySelector('.marquee__track');
-    if (!track || m.dataset.seamless) return;
+    const baseTrack = m.querySelector('.marquee__track');
+    if (!baseTrack || m.dataset.seamless) return;
     m.dataset.seamless = '1';
 
-    // Each track animates translateX(-100%) of ONE track width. For a
-    // seamless loop the tracks must always cover the viewport during
-    // that shift, so we duplicate until the row is wide enough (with
-    // headroom for resizes). Every copy is identical → no visible reset.
-    const unit = track.getBoundingClientRect().width;
-    const clone = () => {
-      const c = track.cloneNode(true);
-      c.setAttribute('aria-hidden', 'true');
-      m.appendChild(c);
+    const build = () => {
+      const containerW = m.getBoundingClientRect().width || window.innerWidth || 1440;
+      const itemsHtml = baseTrack.innerHTML;
+      const measure = baseTrack.getBoundingClientRect().width || 800;
+      const repeats = Math.max(2, Math.ceil((containerW * 1.4) / measure));
+
+      const groupA = document.createElement('div');
+      groupA.className = 'marquee__track';
+      for (let i = 0; i < repeats; i++) groupA.insertAdjacentHTML('beforeend', itemsHtml);
+
+      const groupB = groupA.cloneNode(true);
+      groupB.setAttribute('aria-hidden', 'true');
+
+      const reel = document.createElement('div');
+      reel.className = 'marquee__reel';
+      reel.append(groupA, groupB);
+
+      m.replaceChildren(reel);
     };
-    if (!unit) { clone(); return; }             // fallback if unmeasurable
-    const target = m.getBoundingClientRect().width * 2 + unit;   // coverage + headroom
-    let total = unit;
-    while (total < target) { clone(); total += unit; }
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(build);
+    } else {
+      build();
+    }
   });
 }
 

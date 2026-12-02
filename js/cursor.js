@@ -72,7 +72,7 @@ export function initCursor() {
 
   document.addEventListener('mouseover', (e) => {
     const t = e.target;
-    if (t.closest('.work-card')) return setState('is-view', 'View');
+    if (t.closest('.work-card, .exhibition__frame, .exhibition__item')) return setState('is-view', 'View');
     const link = t.closest('a[target="_blank"], a[href^="http"], a[href^="mailto"], a[href^="tel"]');
     if (link) return setState('is-external', '↗');
     if (t.closest('a, button, [role="button"], .chips li, .nav__toggle')) return setState('is-hover');

@@ -119,16 +119,10 @@ export function initNavIndicator() {
   document.fonts?.ready.then(() => { if (!hovering) settle(); });
 }
 
-/* --- Preloader: quick, honest, then reveal --------------------- */
+/* --- Preloader: crisp editorial curtain, skips only on back/forward */
 export function initPreloader(done) {
-  // The curtain is a first-impression, not a toll booth: show it once
-  // per session, then let internal navigations feel instant.
-  let seen = false;
-  try {
-    seen = sessionStorage.getItem('ani:visited') === '1';
-    sessionStorage.setItem('ani:visited', '1');
-  } catch { /* storage may be unavailable; fall back to full preloader */ }
-  if (seen) {
+  const navEntry = performance.getEntriesByType?.('navigation')?.[0];
+  if (navEntry?.type === 'back_forward') {
     document.getElementById('preloader')?.classList.add('preloader--skip');
     document.body.classList.add('is-loaded');
     document.body.removeAttribute('data-loading');
@@ -137,24 +131,36 @@ export function initPreloader(done) {
   }
 
   const bar = document.getElementById('preloaderBar');
-  let p = 0;
+  if (!bar) {
+    document.body.classList.add('is-loaded');
+    document.body.removeAttribute('data-loading');
+    done?.();
+    return;
+  }
+
+  let p = 0.12;
+  let finished = false;
+  bar.style.transform = `scaleX(${p})`;
   const tick = setInterval(() => {
-    p = Math.min(0.9, p + Math.random() * 0.22);
+    p = Math.min(0.88, p + 0.16 + Math.random() * 0.14);
     bar.style.transform = `scaleX(${p})`;
-  }, 120);
+  }, 85);
 
   const finish = () => {
+    if (finished) return;
+    finished = true;
     clearInterval(tick);
     bar.style.transform = 'scaleX(1)';
     setTimeout(() => {
       document.body.classList.add('is-loaded');
       document.body.removeAttribute('data-loading');
       done?.();
-    }, 320);
+    }, 340);
   };
 
-  if (document.readyState === 'complete') finish();
-  else addEventListener('load', finish, { once: true });
+  const scheduleFinish = () => setTimeout(finish, 380);
+  if (document.readyState === 'complete') scheduleFinish();
+  else addEventListener('load', scheduleFinish, { once: true });
   // Hard cap — never hold the page hostage
-  setTimeout(finish, 2600);
+  setTimeout(finish, 1800);
 }

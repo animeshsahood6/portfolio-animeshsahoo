@@ -26,19 +26,19 @@
 
     background:
         radial-gradient(circle at 18% 14%,
-            rgba(106,165,255,.13) 0%,
-            transparent 38%),
+            rgba(255,77,28,.08) 0%,
+            transparent 40%),
 
         radial-gradient(circle at 84% 82%,
-            rgba(61,123,255,.10) 0%,
-            transparent 42%),
+            rgba(217,56,13,.06) 0%,
+            transparent 44%),
 
         radial-gradient(circle at 74% 12%,
-            rgba(255,255,255,.045) 0%,
-            transparent 30%),
+            rgba(255,255,255,.35) 0%,
+            transparent 34%),
 
         radial-gradient(circle at 42% 58%,
-            rgba(106,165,255,.05) 0%,
+            rgba(255,77,28,.04) 0%,
             transparent 48%);
 
     will-change: transform, opacity, filter;
@@ -98,9 +98,9 @@
   background: linear-gradient(
     100deg,
     transparent 0%,
-    rgba(106, 165, 255, 0.05) 42%,
-    rgba(255, 255, 255, 0.045) 50%,
-    rgba(106, 165, 255, 0.05) 58%,
+    rgba(255, 77, 28, 0.035) 42%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 77, 28, 0.035) 58%,
     transparent 100%
   );
   filter: blur(46px);
@@ -125,12 +125,12 @@
 }
 .vignette {
   z-index: 400;
-  background: radial-gradient(125% 125% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.30) 100%);
+  background: radial-gradient(125% 125% at 50% 40%, transparent 62%, rgba(20, 19, 16, 0.06) 100%);
   mix-blend-mode: multiply;
 }
 .grain {
   z-index: 401;
-  opacity: 0.05;
+  opacity: 0.028;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 140px 140px;
   animation: grain-shift 5.6s steps(6) infinite;
@@ -209,13 +209,13 @@
 .hero__orb--1 {
   width: 340px; height: 340px;
   top: 8%; left: 12%;
-  background: rgba(106, 165, 255, 0.12);
+  background: rgba(255, 77, 28, 0.08);
   animation: orb-a 22s var(--ease-inout) infinite alternate;
 }
 .hero__orb--2 {
   width: 300px; height: 300px;
   bottom: 6%; right: 14%;
-  background: rgba(61, 123, 255, 0.10);
+  background: rgba(217, 56, 13, 0.06);
   animation: orb-b 26s var(--ease-inout) infinite alternate;
 }
 @keyframes orb-a {
@@ -237,22 +237,22 @@
     background:
 
         radial-gradient(circle at 34% 34%,
-            rgba(106,165,255,.08),
+            rgba(255,77,28,.06),
             transparent 38%),
 
         radial-gradient(circle at 66% 64%,
-            rgba(61,123,255,.06),
+            rgba(217,56,13,.045),
             transparent 42%),
 
         radial-gradient(circle at 50% 24%,
-            rgba(255,255,255,.03),
+            rgba(255,255,255,.22),
             transparent 34%),
 
         radial-gradient(circle at 50% 76%,
-            rgba(106,165,255,.03),
+            rgba(255,77,28,.03),
             transparent 40%);
 
-    mix-blend-mode:screen;
+    mix-blend-mode:normal;
 
     will-change:
         transform,
@@ -315,7 +315,7 @@
   width: min(660px, 78vw);
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(20, 19, 16, 0.08);
 }
 
 /* Orbiters — small luminous bodies travelling the ring paths.
@@ -349,13 +349,13 @@
 
     border-radius: 50%;
 
-    background: #D8E8FF;
+    background: #FF4D1C;
 
     transform: translate(-50%, -50%);
 
     box-shadow:
-        0 0 8px rgba(106,165,255,.45),
-        0 0 18px rgba(106,165,255,.18);
+        0 0 8px rgba(255,77,28,.35),
+        0 0 18px rgba(255,77,28,.16);
 }
 
 /* Curved comet trail — a short arc that lies ON the orbit path and
@@ -384,8 +384,8 @@
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    rgba(106, 165, 255, 0.22) 46deg,
-    rgba(255, 255, 255, 0.10) 62deg,
+    rgba(255, 77, 28, 0.28) 46deg,
+    rgba(20, 19, 16, 0.14) 62deg,
     transparent 130deg,
     transparent 360deg
   );
@@ -400,7 +400,7 @@
   position: absolute;
   inset: -13%;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(20, 19, 16, 0.05);
 }
 @keyframes ring-spin {
   to { transform: rotate(360deg); }
@@ -409,7 +409,7 @@
 /* Hairlines — decorative crosshair framing the composition */
 .hero__hairlines span{
     position:absolute;
-    background:rgba(255,255,255,.04);
+    background:rgba(20,19,16,.06);
     overflow:visible;
 }
 
@@ -458,10 +458,10 @@
   border-radius: 999px;
   background: linear-gradient(var(--dir, 90deg),
               transparent 0%,
-              rgba(150, 194, 255, 0.10) 34%,
-              rgba(190, 220, 255, 0.55) 100%);
+              rgba(255, 77, 28, 0.08) 34%,
+              rgba(255, 77, 28, 0.36) 100%);
   filter: blur(var(--blur, 2px));
-  mix-blend-mode: screen;
+  mix-blend-mode: normal;
 }
 /* head — a tiny, overexposed point of light with a soft bloom: the
    strongest light source, sitting at the leading end (JS sets left/top) */
@@ -472,14 +472,13 @@
   border-radius: 50%;
   transform: translate(-50%, -50%);
   background: radial-gradient(circle,
-              #f4f9ff 0%,
-              rgba(190, 220, 255, 0.9) 34%,
+              #ff4d1c 0%,
+              rgba(255, 77, 28, 0.75) 38%,
               transparent 70%);
   box-shadow:
-    0 0 4px 1px rgba(200, 224, 255, 0.9),
-    0 0 12px 4px rgba(130, 186, 255, 0.5),
-    0 0 26px 10px rgba(106, 165, 255, 0.22);
-  mix-blend-mode: screen;
+    0 0 4px 1px rgba(255, 77, 28, 0.45),
+    0 0 12px 4px rgba(255, 77, 28, 0.22);
+  mix-blend-mode: normal;
 }
 
 /* ============================================================
@@ -507,10 +506,10 @@
 .contact__haze {
   position: absolute; inset: -12%;
   background:
-    radial-gradient(40% 32% at 50% 46%, rgba(106, 165, 255, 0.08), transparent 72%),
-    radial-gradient(34% 28% at 30% 60%, rgba(61, 123, 255, 0.05), transparent 74%),
-    radial-gradient(30% 26% at 72% 38%, rgba(160, 198, 255, 0.045), transparent 72%);
-  mix-blend-mode: screen;
+    radial-gradient(40% 32% at 50% 46%, rgba(255, 77, 28, 0.06), transparent 72%),
+    radial-gradient(34% 28% at 30% 60%, rgba(217, 56, 13, 0.04), transparent 74%),
+    radial-gradient(30% 26% at 72% 38%, rgba(255, 255, 255, 0.25), transparent 72%);
+  mix-blend-mode: normal;
   will-change: transform, opacity;
   animation: haze-drift 30s var(--ease-inout) infinite alternate;
 }
@@ -520,7 +519,7 @@
   width: min(760px, 88vw);
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(20, 19, 16, 0.08);
 }
 .contact__ring::before {
   content: "";
@@ -529,8 +528,8 @@
   background: conic-gradient(
     from 180deg,
     transparent 0deg,
-    rgba(106, 165, 255, 0.20) 50deg,
-    rgba(255, 255, 255, 0.10) 66deg,
+    rgba(255, 77, 28, 0.26) 50deg,
+    rgba(20, 19, 16, 0.14) 66deg,
     transparent 140deg,
     transparent 360deg
   );
@@ -544,7 +543,7 @@
   content: "";
   position: absolute; inset: 14%;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(20, 19, 16, 0.045);
 }
 
 /* ---- Stat count-up: keep digits from nudging the layout -------- */
@@ -565,11 +564,13 @@
 }
 .rword__w {
   display: inline-block;
-  /* the active word gets a quiet identity: accent tint, soft glow,
-     a touch more weight — enough to feel intentional, not loud */
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.18em;
+  line-height: 1;
   color: var(--accent);
-  font-weight: 650;
-  text-shadow: 0 0 22px rgba(106, 165, 255, 0.35);
+  font-weight: 400;
+  text-shadow: none;
   will-change: opacity, transform, filter;
 }
 /* rest state = no class (opacity 1, no offset, no blur).
@@ -615,13 +616,13 @@
    spotlight, timeline marker, footer orbit, portrait grade.
    ============================================================ */
 
-/* Breathing blue glow behind the hero name */
+/* Breathing warm glow behind the hero name */
 .hero__title { position: relative; }
 .hero__title::before {
   content: "";
   position: absolute; inset: -55% -8% -40%;
   z-index: -1;
-  background: radial-gradient(50% 58% at 50% 50%, rgba(106, 165, 255, 0.16), transparent 70%);
+  background: radial-gradient(50% 58% at 50% 50%, rgba(255, 77, 28, 0.10), transparent 70%);
   filter: blur(30px);
   pointer-events: none;
   animation: name-breathe 6.5s var(--ease-inout) infinite;
@@ -647,7 +648,7 @@
   position: absolute; inset: 0;
   pointer-events: none;
   background: radial-gradient(440px circle at var(--sx, 50%) var(--sy, 50%),
-              rgba(120, 176, 255, 0.06), transparent 60%);
+              rgba(255, 77, 28, 0.055), transparent 60%);
   opacity: 0;
   transition: opacity 900ms var(--ease-out);
 }
@@ -661,34 +662,33 @@
 @keyframes marker-pulse {
   0%, 88% {
     box-shadow:
-      0 0 0 0 rgba(106,165,255,0),
-      0 0 10px 1px rgba(106,165,255,.35);
+      0 0 0 0 rgba(255,77,28,0),
+      0 0 8px 1px rgba(255,77,28,.25);
   }
 
   94% {
     box-shadow:
-      0 0 0 0 rgba(106,165,255,.65),
-      0 0 18px 4px rgba(106,165,255,1);
+      0 0 0 0 rgba(255,77,28,.45),
+      0 0 14px 3px rgba(255,77,28,.65);
   }
 
   100% {
     box-shadow:
-      0 0 0 10px rgba(106,165,255,0),
-      0 0 12px 2px rgba(106,165,255,.45);
+      0 0 0 10px rgba(255,77,28,0),
+      0 0 10px 2px rgba(255,77,28,.3);
   }
 }
 .timeline__item:first-child .timeline__marker i {
   position: relative;
-  background: linear-gradient(rgba(106, 165, 255, 0.55), var(--border-subtle) 72%);
+  background: linear-gradient(rgba(255, 77, 28, 0.45), var(--border-subtle) 72%);
 }
 .timeline__item:first-child .timeline__marker i::after {
   content: "";
   position: absolute; left: 50%; bottom: 0;
   width: 3px; height: 16px; margin-left: -1.5px;
   border-radius: 2px;
-  /* comet: bright at the leading (upper) edge, tail fading below */
-  background: linear-gradient(to top, transparent, rgba(190, 216, 255, 0.95));
-  box-shadow: 0 0 8px 1px rgba(106, 165, 255, 0.7);
+  background: linear-gradient(to top, transparent, rgba(255, 77, 28, 0.85));
+  box-shadow: 0 0 6px 1px rgba(255, 77, 28, 0.45);
   animation: marker-particle 3.6s var(--ease-inout) infinite;
 }
 /* travels UPWARD — from the previous role toward the current one:
@@ -728,12 +728,12 @@
   position: absolute;
   width: 100%; aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(20, 19, 16, 0.08);
 }
 .footer-orbit__ring::before {
   content: "";
   position: absolute; inset: -1px; border-radius: 50%;
-  background: conic-gradient(from 0deg, transparent 0deg, rgba(106, 165, 255, 0.18) 44deg, transparent 120deg, transparent 360deg);
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(255, 77, 28, 0.24) 44deg, transparent 120deg, transparent 360deg);
   -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.5px));
           mask: radial-gradient(closest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1.5px));
   animation: ring-spin 46s linear infinite;

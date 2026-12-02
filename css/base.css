@@ -26,20 +26,33 @@ a { color: inherit; text-decoration: none; }
 ul, ol { list-style: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
-::selection { background: var(--accent); color: #0D0D0D; }
+::selection { background: var(--accent); color: #FAF7F2; }
 
 /* Typography ------------------------------------------------- */
-h1, h2, h3 { font-weight: 600; text-wrap: balance; }
-p { text-wrap: pretty; }
-
-/* Overline — Figma: 12/16 Semi Bold, +12%, uppercase */
-.overline {
-  font-size: var(--fs-label-s);
-  line-height: var(--lh-label-s);
+h1, h2, h3,
+.nav__logo,
+.preloader__mark {
+  font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: 0.12em;
+  text-wrap: balance;
+}
+p { text-wrap: pretty; }
+.serif-italic {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 500;
+  color: var(--accent-deep);
+}
+
+/* Overline — Mono architectural metadata, uppercase */
+.overline {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-deep);
 }
 
 .visually-hidden {
@@ -179,15 +192,15 @@ body.js-fallback [data-split] .split-line > span {
   width: 26px; height: 26px;
   margin: -13px 0 0 -13px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(106, 165, 255, 0.28), transparent 68%);
+  background: radial-gradient(circle, rgba(255, 77, 28, 0.22), transparent 68%);
   filter: blur(4px);
 }
 .cursor__ring {
   width: 36px; height: 36px;
   margin: -18px 0 0 -18px;
   border-radius: 50%;
-  border: 1px solid rgba(106, 165, 255, 0.55);
-  box-shadow: 0 0 14px rgba(106, 165, 255, 0.22);
+  border: 1px solid rgba(20, 19, 16, 0.42);
+  box-shadow: 0 0 14px rgba(255, 77, 28, 0.14);
   transition: transform var(--t-med) var(--ease-spring),
               width var(--t-med) var(--ease-spring),
               height var(--t-med) var(--ease-spring),
@@ -201,7 +214,7 @@ body.js-fallback [data-split] .split-line > span {
   margin: -9px 0 0 -18px;
   font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #0D0D0D;
+  color: #FAF7F2;
   opacity: 0;
   transition: opacity var(--t-fast) var(--ease-out);
   white-space: nowrap;
@@ -210,7 +223,7 @@ body.js-fallback [data-split] .split-line > span {
 .cursor.is-hover .cursor__ring {
     transform: scale(1.6);
     border-color: var(--accent);
-    background: rgba(106, 165, 255, 0.08);
+    background: rgba(255, 77, 28, 0.08);
 }
 .cursor.is-view .cursor__ring,
 .cursor.is-external .cursor__ring {

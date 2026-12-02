@@ -9,6 +9,7 @@ import { initCursor } from './cursor.js';
 import { initNav, initNavIndicator, initPreloader } from './nav.js';
 import { initHero } from './hero.js';
 import { initCovers } from './projects.js';
+import { initExhibition, initArchivePreview } from './exhibition.js';
 import { initCountUp, initWordRotator, initHeroParallax, initCardHover, initMarquee, initFooterOrbit, initOrbitPulses, initAtmosphereRhythm, initMotionGovernor, DataStreamEngine } from './atmosphere.js';
 import { Sound } from './sound.js';
 
@@ -33,6 +34,8 @@ safe(initNav);
 safe(initNavIndicator);
 safe(initHero);
 safe(initCovers);
+safe(initExhibition);
+safe(initArchivePreview);
 safe(initMagnetic);
 safe(initCountUp);
 safe(initWordRotator);

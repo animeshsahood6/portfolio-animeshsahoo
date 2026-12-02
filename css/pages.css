@@ -57,7 +57,8 @@
 .proj__meta { display: flex; gap: 80px; flex-wrap: wrap; }
 .proj__meta > div { display: grid; gap: 6px; }
 .proj__meta dt {
-  font-size: var(--fs-label-s); font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 11px; font-weight: 500;
   letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--text-tertiary);
 }
@@ -68,9 +69,10 @@
 .cso--4 { grid-template-columns: repeat(4, 1fr); }
 .cso > div { display: grid; gap: 8px; align-content: start; }
 .cso dt {
-  font-size: var(--fs-label-s); font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 11.5px; font-weight: 500;
   letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-deep);
 }
 .cso dd {
   font-size: var(--fs-body-s); line-height: var(--lh-body-s);
@@ -97,6 +99,83 @@
   transition: transform 1200ms var(--ease-out);
 }
 .proj__shot--mockup { border: 0; background: transparent; box-shadow: none; }
+.proj__shot--framed {
+  background: var(--bg-elevated);
+  padding: clamp(16px, 2.5vw, 28px);
+}
+.proj__shot--dark {
+  background: #141310;
+  padding: clamp(16px, 2.5vw, 28px);
+}
+.shot-group {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.shot-group__label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+.meta-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 32px;
+  align-items: stretch;
+}
+.meta-story__copy {
+  display: grid;
+  gap: 24px;
+  align-content: center;
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: var(--r-md);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+}
+.meta-story__block { display: grid; gap: 8px; }
+.meta-story__block + .meta-story__block {
+  padding-top: 20px;
+  border-top: 1px solid var(--border-subtle);
+}
+.meta-story__kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+.meta-story__headline {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+.meta-story__text {
+  font-size: var(--fs-body-s);
+  line-height: var(--lh-body-s);
+  color: var(--text-secondary);
+  max-width: 56ch;
+}
+.meta-story__ad {
+  height: 100%;
+  display: grid;
+}
+.meta-story__ad img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 880px) {
+  .meta-story { grid-template-columns: 1fr; gap: 24px; }
+}
 .proj__caption {
   margin-top: 12px;
   font-size: var(--fs-label-s); line-height: var(--lh-label-s);
@@ -126,6 +205,120 @@
 .callout dd { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--text-primary); }
 
 /* ============================================================
+   PRODUCT CASE STUDY MONOGRAPH — editorial split · hairline rows
+   ============================================================ */
+.case-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-label-s);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  transition: color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.case-back:hover { color: var(--text-primary); transform: translateX(-3px); }
+
+.monograph {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 64px;
+  padding-top: 64px;
+  border-top: 1px solid var(--border-subtle);
+  align-items: start;
+}
+.monograph__rail {
+  position: sticky;
+  top: 112px;
+  display: grid;
+  gap: 10px;
+}
+.monograph__rail h2 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.monograph__body {
+  display: grid;
+  gap: 24px;
+}
+.monograph__lead {
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-body-l);
+  color: var(--text-primary);
+  max-width: 720px;
+}
+.decision-list {
+  display: grid;
+  border-top: 1px solid var(--border-subtle);
+}
+.decision-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  align-items: baseline;
+}
+.decision-row__num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--accent-deep);
+  font-variant-numeric: tabular-nums;
+}
+.decision-row__content { display: grid; gap: 8px; }
+.decision-row h3 {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  font-weight: 500;
+}
+.decision-row p {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-secondary);
+  max-width: 680px;
+}
+
+.case-next {
+  max-width: calc(var(--page-max) + 2 * var(--page-pad));
+  margin-inline: auto;
+  padding: 64px var(--page-pad) 96px;
+  border-top: 1px solid var(--border-subtle);
+}
+.case-next__card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: 16px 0;
+  transition: transform 320ms var(--ease-out);
+}
+.case-next__card:hover { transform: translateX(6px); }
+.case-next__meta { display: grid; gap: 8px; }
+.case-next__title {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.case-next__arrow {
+  font-size: var(--fs-h2);
+  color: var(--accent);
+  transition: transform 320ms var(--ease-spring);
+}
+.case-next__card:hover .case-next__arrow { transform: translateX(6px); }
+
+@media (max-width: 880px) {
+  .monograph { grid-template-columns: 1fr; gap: 24px; padding-top: 48px; }
+  .monograph__rail { position: static; }
+  .decision-row { grid-template-columns: 1fr; gap: 8px; }
+}
+
+/* ============================================================
    CREATIVE LAB — workflow pipeline · toolkit · principles
    ============================================================ */
 .cl-flow { display: grid; gap: 12px; justify-items: center; }
@@ -150,7 +343,13 @@
   border: 1px solid var(--border-subtle); border-radius: var(--r-md);
   background: var(--bg-elevated);
 }
-.cl-principle b { font-size: var(--fs-h3); line-height: 1; color: var(--accent); font-weight: 600; }
+.cl-principle b {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--accent-deep);
+  font-weight: 500;
+}
 .cl-principle p { color: var(--text-secondary); font-size: var(--fs-body); line-height: var(--lh-body); }
 
 @media (max-width: 880px) {

@@ -41,6 +41,7 @@
 }
 /* type rhythm: eyebrow↔heading tight · heading↔tagline moderate ·
    tagline↔intro breathing · intro↔CTAs connected but distinct */
+.hero .availability { margin-bottom: 14px; }
 .hero__title { margin-top: 18px; }
 .hero__tagline { margin-top: 26px; }
 .hero__intro { margin-top: 20px; }
@@ -57,9 +58,9 @@
      The gradient is painted by two pre-graded pseudo layers (see
      atmosphere.css) so the light can evolve on the compositor. */
   --glow-bg:
-    radial-gradient(closest-side, rgba(106, 165, 255, 0.075), transparent 80%),
-    radial-gradient(42% 52% at 40% 40%, rgba(130, 182, 255, 0.045), transparent 72%),
-    radial-gradient(44% 55% at 64% 62%, rgba(61, 123, 255, 0.040), transparent 74%);
+    radial-gradient(closest-side, rgba(255, 77, 28, 0.08), transparent 80%),
+    radial-gradient(42% 52% at 40% 40%, rgba(255, 130, 80, 0.05), transparent 72%),
+    radial-gradient(44% 55% at 64% 62%, rgba(217, 56, 13, 0.045), transparent 74%);
   filter: blur(45px);
   pointer-events: none;
   will-change: transform, opacity;
@@ -154,16 +155,18 @@
   border-top: 1px solid var(--border-subtle);
 }
 .experience > .overline { margin-bottom: 40px; }
-.timeline { display: grid; gap: 8px; }                    /* timeline itemSpacing 8 */
+.timeline { display: grid; gap: 20px; }                    /* timeline itemSpacing */
 .timeline__item {
   display: grid;
-  grid-template-columns: 88px 8px minmax(0, 1fr);         /* year 88 · marker · content */
+  grid-template-columns: 184px 8px minmax(0, 1fr);         /* wide date col · marker · content */
   gap: 32px;                                              /* Timeline Item itemSpacing 32 */
 }
 .timeline__year {
-  font-size: var(--fs-label); line-height: var(--lh-label);
+  font-family: var(--font-mono);
+  font-size: 13px; line-height: 20px;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-deep);
+  white-space: nowrap;
 }
 .timeline__marker { display: grid; justify-items: center; gap: 8px; padding-top: 6px; }
 .timeline__marker::before {
@@ -173,10 +176,10 @@
   background: var(--accent);
 }
 .timeline__marker i {
-  width: 1.5px; height: 72px;
+  width: 1.5px; height: 100%; min-height: 64px;
   background: var(--border-subtle);
 }
-.timeline__content { display: grid; gap: 6px; align-content: start; }
+.timeline__content { display: grid; gap: 6px; align-content: start; padding-bottom: 8px; }
 .timeline__content h3 {
   font-size: var(--fs-title); line-height: var(--lh-title);
   font-weight: 500;
@@ -185,7 +188,45 @@
 .timeline__content p {
   font-size: var(--fs-body-s); line-height: var(--lh-body-s);
   color: var(--text-secondary);
-  max-width: 480px;                                       /* desc fixed width 480 */
+  max-width: 640px;
+}
+
+/* EDUCATION — editorial hairline ledger (matches timeline calm) --- */
+.education {
+  padding-top: 80px; padding-bottom: 80px;
+  border-top: 1px solid var(--border-subtle);
+  display: grid; gap: 32px;
+}
+.ledger {
+  display: grid;
+  border-top: 1px solid var(--border-subtle);
+}
+.ledger__row {
+  display: grid;
+  grid-template-columns: 184px 1fr auto;
+  gap: 32px;
+  align-items: baseline;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.ledger__kicker {
+  font-family: var(--font-mono);
+  font-size: 11.5px; font-weight: 500;
+  letter-spacing: 0.10em; text-transform: uppercase;
+  color: var(--accent-deep);
+}
+.ledger__title {
+  font-size: var(--fs-title); line-height: var(--lh-title);
+  font-weight: 500;
+}
+.ledger__meta {
+  font-size: var(--fs-body-s); line-height: var(--lh-body-s);
+  color: var(--text-secondary);
+  text-align: right;
+}
+@media (max-width: 880px) {
+  .ledger__row { grid-template-columns: 1fr; gap: 6px; }
+  .ledger__meta { text-align: left; }
 }
 
 /* BRANDS — About/Brands: py 72, border-top, gap 32 --------------- */
@@ -227,10 +268,13 @@
 }
 .philosophy blockquote { display: grid; gap: 20px; justify-items: center; }
 .philosophy p {
-  font-size: var(--fs-h2); line-height: var(--lh-h2);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  max-width: 900px;                                       /* quote fixed width 900 */
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.18;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  max-width: 840px;
 }
 .philosophy cite {
   font-style: normal;
@@ -260,7 +304,7 @@
   width: 1000px; height: 460px;
   max-width: 92vw;
   transform: translate(-50%, -50%);
-  background: rgba(106, 165, 255, 0.13);
+  background: rgba(255, 77, 28, 0.10);
   border-radius: 50%;
   filter: blur(100px);
   pointer-events: none;
