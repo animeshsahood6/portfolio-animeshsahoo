@@ -556,20 +556,27 @@
    vertical slide with a whisper of blur.
    ============================================================ */
 .rword {
+  position: relative;
   display: inline-block;
   white-space: nowrap;
   text-align: left;
+  vertical-align: baseline;
   transition: width 620ms var(--ease-inout);
   will-change: width;
 }
+.rword__w,
+.rword__measure {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: 1em;
+  line-height: 1;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+}
 .rword__w {
   display: inline-block;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.18em;
-  line-height: 1;
   color: var(--accent);
-  font-weight: 400;
   text-shadow: none;
   will-change: opacity, transform, filter;
 }
@@ -601,8 +608,8 @@
 }
 .rword__measure {
   position: absolute;
+  display: inline-block;
   visibility: hidden;
-  white-space: nowrap;
   pointer-events: none;
   left: 0; top: 0;
 }

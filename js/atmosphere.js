@@ -68,7 +68,10 @@ function setupWordRotator(el) {
   measure.className = 'rword__measure';
   el.appendChild(measure);
 
-  const widthOf = (w) => { measure.textContent = w; return measure.offsetWidth; };
+  const widthOf = (w) => {
+    measure.textContent = w;
+    return Math.ceil(measure.getBoundingClientRect().width) + 2;
+  };
   const setWidth = (w) => { el.style.width = widthOf(w) + 'px'; };
 
   // one word element that stays in normal flow — keeps the baseline
@@ -79,9 +82,10 @@ function setupWordRotator(el) {
   el.appendChild(word);
   setWidth(words[0]);
 
-  if (reducedMotion || words.length < 2) return;   // hold the first word
-
   let idx = 0;
+  document.fonts?.ready.then(() => setWidth(words[idx]));
+
+  if (reducedMotion || words.length < 2) return;   // hold the first word
   let busy = false;
   let inView = true;
   new IntersectionObserver((entries) => {
